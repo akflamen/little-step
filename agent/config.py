@@ -53,6 +53,19 @@ def _env_bool(env: Mapping[str, str], name: str, default: bool) -> bool:
     return raw in {"1", "true", "yes", "on"}
 
 
+def _env_list(env: Mapping[str, str], name: str) -> tuple[str, ...]:
+    """Parse a comma-separated list; trims items and drops empties/duplicates."""
+    raw = _env(env, name)
+    if not raw:
+        return ()
+    items: list[str] = []
+    for part in raw.split(","):
+        item = part.strip()
+        if item and item not in items:
+            items.append(item)
+    return tuple(items)
+
+
 def _env_int(env: Mapping[str, str], name: str, default: int) -> int:
     raw = _env(env, name)
     if not raw:
@@ -88,6 +101,7 @@ class Settings:
     openrouter_api_key: str
     openrouter_model: str
     openrouter_base_url: str
+    openrouter_fallback_models: tuple[str, ...]
     nvidia_api_key: str
     nvidia_model: str
     nvidia_base_url: str
@@ -162,6 +176,9 @@ def load_settings(
         openrouter_model=openrouter_model,
         openrouter_base_url=_env(
             source, "OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"
+        ),
+        openrouter_fallback_models=_env_list(
+            source, "OPENROUTER_FALLBACK_MODELS"
         ),
         nvidia_api_key=nvidia_key,
         nvidia_model=nvidia_model,

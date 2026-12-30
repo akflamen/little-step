@@ -71,6 +71,27 @@ def test_create_llm_for_nvidia_uses_configured_model():
     assert llm_obj.model == "test/nv-model"
 
 
+def test_fallback_models_are_wrapped_in_fallback_adapter():
+    from livekit.agents import llm
+
+    settings = make_settings(
+        OPENROUTER_FALLBACK_MODELS=" test/model-b , test/model-c , test/model-b , "
+    )
+    assert settings.openrouter_fallback_models == ("test/model-b", "test/model-c")
+    llm_obj = create_llm(settings)
+    assert isinstance(llm_obj, llm.FallbackAdapter)
+
+
+def test_no_fallback_models_keeps_single_llm():
+    from livekit.agents import llm
+
+    settings = make_settings(OPENROUTER_FALLBACK_MODELS=" ")
+    assert settings.openrouter_fallback_models == ()
+    llm_obj = create_llm(settings)
+    assert isinstance(llm_obj, lk_openai.LLM)
+    assert not isinstance(llm_obj, llm.FallbackAdapter)
+
+
 def test_resolve_provider_rejects_unknown_provider_base_url_override():
     settings = make_settings(OPENROUTER_BASE_URL="https://proxy.example.com/v1")
     assert resolve_provider(settings)["base_url"] == "https://proxy.example.com/v1"

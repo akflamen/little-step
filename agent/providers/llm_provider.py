@@ -73,12 +73,33 @@ def create_llm(settings: Settings) -> llm.LLM:
             "X-Title": "Little Step",
         }
 
-    return lk_openai.LLM(
-        model=details["model"],
-        api_key=details["api_key"],
-        base_url=details["base_url"],
-        temperature=settings.llm_temperature,
-        timeout=timeout,
-        max_retries=1,
-        extra_headers=extra_headers or None,
+    def _build(model: str) -> lk_openai.LLM:
+        return lk_openai.LLM(
+            model=model,
+            api_key=details["api_key"],
+            base_url=details["base_url"],
+            temperature=settings.llm_temperature,
+            timeout=timeout,
+            max_retries=1,
+            extra_headers=extra_headers or None,
+        )
+
+    primary = _build(details["model"])
+
+    # Free OpenRouter models are often rate-limited upstream (429). If fallback
+    # models are configured, try the next model instead of leaving the call silent.
+    fallback_models = [
+        m
+        for m in settings.openrouter_fallback_models
+        if m and m != details["model"]
+    ]
+    if not fallback_models:
+        return primary
+
+    return llm.FallbackAdapter(
+        [primary, *(_build(m) for m in fallback_models)],
+        attempt_timeout=min(5.0, settings.llm_timeout_seconds),
+        first_token_timeout=settings.llm_timeout_seconds,
+        max_retry_per_llm=0,
+        sticky=True,
     )
