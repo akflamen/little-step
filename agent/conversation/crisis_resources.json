@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "updated": "2026-12-30",
+  "note": "India-wide free helplines run by public bodies and one long-running NGO. Verify each entry against the official source before a public launch, and add local resources for your audience.",
+  "resources": [
+    {
+      "name": "Tele-MANAS (National Tele Mental Health Programme)",
+      "numbers": ["14416", "1-800-891-4416"],
+      "region": "India",
+      "hours": "24 hours, every day",
+      "languages": "Multiple Indian languages",
+      "source": "https://telemanas.mohfw.gov.in/"
+    },
+    {
+      "name": "KIRAN Mental Health Helpline (Ministry of Social Justice and Empowerment)",
+      "numbers": ["1800-599-0019"],
+      "region": "India",
+      "hours": "24 hours, every day",
+      "languages": "Multiple Indian languages",
+      "source": "https://www.socialjustice.nic.in/"
+    },
+    {
+      "name": "Emergency Services",
+      "numbers": ["112"],
+      "region": "India",
+      "hours": "24 hours, every day",
+      "languages": "Multiple Indian languages",
+      "source": "https://112.gov.in/"
+    },
+    {
+      "name": "Childline India (for children and young people)",
+      "numbers": ["1098"],
+      "region": "India",
+      "hours": "24 hours, every day",
+      "languages": "Multiple Indian languages",
+      "source": "https://childlineindia.org/"
+    },
+    {
+      "name": "AASRA (suicide prevention NGO)",
+      "numbers": ["+91-9820466726"],
+      "region": "India",
+      "hours": "24 hours, every day",
+      "languages": "Hindi, English",
+      "source": "http://www.aasra.info/"
+    }
+  ]
+}
