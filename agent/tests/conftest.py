@@ -1,0 +1,7 @@
+import sys
+from pathlib import Path
+
+# Make `config`, `providers`, `conversation` and `agent` importable in tests.
+AGENT_DIR = Path(__file__).resolve().parents[1]
+if str(AGENT_DIR) not in sys.path:
+    sys.path.insert(0, str(AGENT_DIR))
